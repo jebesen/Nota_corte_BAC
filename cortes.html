@@ -19,7 +19,7 @@
     <div class="head-text">
       <p class="eyebrow" data-i18n="cuts.eyebrow">Universidades públicas españolas</p>
       <h1 data-i18n="cuts.title">Notas de corte</h1>
-      <p class="lead" data-i18n="cuts.lead">Todos los grados del listado, de mayor a menor nota de corte (sobre 14). Filtra por estudios, universidad o comunidad.</p>
+      <p class="lead" data-i18n="cuts.lead">Todos los grados del listado, de mayor a menor nota de corte (sobre 14), con la de la primera adjudicación y, donde se publica, la de la última adjudicación de 2026. Filtra por estudios, universidad o comunidad.</p>
       <p class="data-info" id="data-info"></p>
     </div>
   </div>
@@ -46,7 +46,8 @@
   <div class="panel cuts-tablewrap">
     <table class="cuts-table">
       <thead><tr>
-        <th scope="col" class="r" data-i18n="cuts.col.cut">Nota de corte</th>
+        <th scope="col" class="r c-cut"><span data-i18n="cuts.col.cut">Nota de corte</span><span class="th-sub" data-i18n="cuts.col.cut.sub">1.ª adjudicación 2026</span></th>
+        <th scope="col" class="r c-cut2"><span data-i18n="cuts.col.cut2">Última adjudicación</span><span class="th-sub" data-i18n="cuts.col.cut2.sub">2026</span></th>
         <th scope="col" data-i18n="cuts.col.deg">Grado</th>
         <th scope="col" data-i18n="cuts.col.uni">Universidad y centro</th>
         <th scope="col" data-i18n="cuts.col.com">Comunidad</th>
@@ -55,12 +56,13 @@
     </table>
   </div>
   <div class="actions"><button type="button" class="btn" id="cuts-more" hidden></button></div>
-  <p class="foot-note" data-i18n="cuts.note">Las notas de corte son, salvo que se indique otra cosa, las de la primera adjudicación de julio de 2026, y suelen bajar en las listas siguientes. «Sin corte» significa que entraron todos los que lo pidieron (5,000). Comprueba siempre los datos oficiales de cada universidad.</p>
+  <p class="foot-note" data-i18n="cuts.note">Hay dos notas de corte: la de la primera adjudicación de julio de 2026 y, donde se publica, la de la última adjudicación de 2026.</p>
 </main>
 
 <footer class="wrap site-foot" id="site-foot"></footer>
 
 <script src="js/data-pau.js"></script>
+<script src="js/data-ultima.js"></script>
 <script src="js/common.js"></script>
 <script src="js/unisearch.js"></script>
 <script src="js/cortes.js"></script>

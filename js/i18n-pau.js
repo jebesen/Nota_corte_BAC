@@ -46,7 +46,7 @@ I18N.add('es', {
   'uni.parts.fail': 'Sin la PAU superada no hay nota de admisión',
 
   'src.summary': 'Datos de las universidades: {n} grados y centros de {u} universidades públicas',
-  'src.intro': 'Cubre 17 comunidades autónomas; faltan Ceuta y Melilla. Las notas de corte son las de la primera adjudicación de julio de 2026 donde se indica; las de Andalucía, Cataluña, Galicia, Castilla y León, Murcia, Cantabria y La Rioja proceden de Educaweb (curso 2026-27, sin indicar la adjudicación). Un 5,000 significa que no hubo corte. En Andalucía y Cataluña el listado solo recoge los grados con mayor nota de corte: si no encuentras el tuyo, usa «Escribir a mano». Las notas de corte de cada año cambian, y suelen bajar en las listas posteriores a la primera. No se incluyen las ponderaciones: son distintas en cada universidad y debes consultarlas en su tabla oficial.',
+  'src.intro': 'Cubre 17 comunidades autónomas; faltan Ceuta y Melilla. Las notas de corte son las de la primera adjudicación de julio de 2026 donde se indica; en Cantabria, La Rioja, Málaga, Pablo de Olavide y Valladolid se ha puesto la oficial de la primera lista. Las del resto de Andalucía son las de la última adjudicación (salvo Medicina y algunos grados más), y las de Cataluña, Galicia, el resto de Castilla y León y Murcia proceden de Educaweb (curso 2026-27). Debajo de cada universidad se indica de dónde sale su nota. Un 5,000 significa que no hubo corte. Junto a ella se muestra, donde se publica, la nota de la última adjudicación de 2026 (no la hay en Madrid, Galicia ni en algunas otras). En Andalucía y Cataluña el listado solo recoge los grados con mayor nota de corte: si no encuentras el tuyo, usa «Escribir a mano». Las notas de corte de cada año cambian, y suelen bajar de la primera adjudicación a la última. No se incluyen las ponderaciones: son distintas en cada universidad y debes consultarlas en su tabla oficial.',
 
   'nav.bach': 'Bachillerato', 'nav.acc': 'PAU · acceso', 'nav.adm': 'PAU · admisión',
   'f.mod': 'Modalidad de bachillerato',
@@ -122,7 +122,7 @@ I18N.add('fr', {
   'uni.parts.fail': 'Sans PAU réussie, pas de note d’admission',
 
   'src.summary': 'Données des universités : {n} formations et établissements dans {u} universités publiques',
-  'src.intro': 'Couvre 17 communautés autonomes ; Ceuta et Melilla n’y figurent pas. Les seuils sont ceux de la première liste d’affectation de juillet 2026 lorsque c’est indiqué ; ceux d’Andalousie, de Catalogne, de Galice, de Castille-et-León, de Murcie, de Cantabrie et de La Rioja proviennent d’Educaweb (année 2026-27, sans préciser la liste d’affectation). Un 5,000 signifie qu’il n’y a pas eu de seuil. En Andalousie et en Catalogne, la liste ne reprend que les formations aux seuils les plus élevés : si vous ne trouvez pas la vôtre, utilisez « Saisir à la main ». Les seuils changent chaque année et baissent souvent dans les listes qui suivent la première. Les pondérations ne sont pas incluses : elles varient selon l’université et figurent dans son tableau officiel.',
+  'src.intro': 'Couvre 17 communautés autonomes ; Ceuta et Melilla n’y figurent pas. Les seuils sont ceux de la première liste d’affectation de juillet 2026 lorsque c’est indiqué ; en Cantabrie, à La Rioja, à Malaga, à Pablo de Olavide et à Valladolid, c’est le seuil officiel de la première liste. Ceux du reste de l’Andalousie sont ceux de la dernière liste (sauf médecine et quelques autres formations), et ceux de Catalogne, de Galice, du reste de Castille-et-León et de Murcie proviennent d’Educaweb (année 2026-27). Sous chaque université, on indique d’où vient son seuil. Un 5,000 signifie qu’il n’y a pas eu de seuil. À côté s’affiche, là où il est publié, le seuil de la dernière liste d’affectation de 2026 (il n’y en a pas à Madrid, en Galice ni dans quelques autres). En Andalousie et en Catalogne, la liste ne reprend que les formations aux seuils les plus élevés : si vous ne trouvez pas la vôtre, utilisez « Saisir à la main ». Les seuils changent chaque année et baissent souvent entre la première et la dernière liste. Les pondérations ne sont pas incluses : elles varient selon l’université et figurent dans son tableau officiel.',
 
   'nav.bach': 'Bachillerato', 'nav.acc': 'PAU · accès', 'nav.adm': 'PAU · admission',
   'f.mod': 'Modalité du bachillerato',
@@ -162,7 +162,7 @@ I18N.setMethod(
   '<ul>' +
   '<li>Las ponderaciones las fija cada universidad para cada grado: búscalas en su tabla oficial y escríbelas en la configuración.</li>' +
   '<li>En algunas comunidades también ponderan Historia de España o Historia de la Filosofía de la fase de acceso: márcalo en la configuración si es tu caso.</li>' +
-  '<li>Las notas de corte cambian cada año y suelen bajar en las listas que siguen a la primera adjudicación.</li>' +
+  '<li>Cada carrera se compara con la nota de corte de la primera adjudicación de 2026 y, donde se publica, con la de la última. Verde si superas la de la primera, amarillo si quedas entre la última y la primera, rojo si no llegas a la última. Las notas de corte cambian cada año.</li>' +
   '<li>No contempla otras vías de acceso (FP, mayores de 25, sistemas extranjeros) ni el caso del título de Bachiller con una materia suspendida.</li>' +
   '</ul>' +
   '<p>Fuentes: <a href="https://www.boe.es/eli/es/rd/2024/06/11/534" target="_blank" rel="noopener">Real Decreto 534/2024 (BOE)</a> · <a href="https://www.boe.es/eli/es/rd/2022/04/05/243" target="_blank" rel="noopener">Real Decreto 243/2022, del Bachillerato (BOE)</a> · <a href="https://www.educacionfpydeportes.gob.es/en/prensa/actualidad/2025/06/20250602-pau.html" target="_blank" rel="noopener">Ministerio de Educación: la PAU</a></p>',
@@ -176,7 +176,7 @@ I18N.setMethod(
   '<ul>' +
   '<li>Chaque université fixe les pondérations de chaque formation : cherchez-les dans son tableau officiel et saisissez-les dans la configuration.</li>' +
   '<li>Dans certaines communautés, Historia de España ou Historia de la Filosofía de la phase d’accès sont aussi pondérées : cochez-le dans la configuration si c’est votre cas.</li>' +
-  '<li>Les seuils changent chaque année et baissent souvent dans les listes qui suivent la première affectation.</li>' +
+  '<li>Chaque formation est comparée au seuil de la première liste d’affectation de 2026 et, là où il est publié, à celui de la dernière. Vert au-dessus du premier, jaune entre le dernier et le premier, rouge en dessous du dernier. Les seuils changent chaque année.</li>' +
   '<li>Les autres voies d’accès (formation professionnelle, plus de 25 ans, systèmes étrangers) ne sont pas prises en compte, ni le cas du titre de Bachiller avec une matière non validée.</li>' +
   '</ul>' +
   '<p>Sources : <a href="https://www.boe.es/eli/es/rd/2024/06/11/534" target="_blank" rel="noopener">Real Decreto 534/2024 (BOE)</a> · <a href="https://www.boe.es/eli/es/rd/2022/04/05/243" target="_blank" rel="noopener">Real Decreto 243/2022, du Bachillerato (BOE)</a> · <a href="https://www.educacionfpydeportes.gob.es/en/prensa/actualidad/2025/06/20250602-pau.html" target="_blank" rel="noopener">Ministère de l’Éducation : la PAU</a></p>'

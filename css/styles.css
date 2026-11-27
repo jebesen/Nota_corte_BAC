@@ -455,3 +455,24 @@ dialog.help-dlg::backdrop{background:var(--veil)}
 .help-tip{margin:12px 0 2px;font-size:13px;color:var(--muted)}
 .help-foot{display:flex;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line)}
 @media print{.help-btn,.help-dlg{display:none !important}}
+
+/* Dos notas de corte de 2026 (primera y última adjudicación): verde por encima de la primera, amarillo entre las dos, rojo por debajo de la última */
+.uni[data-cat="hi2"]{border-color:var(--ok-line);background:var(--ok-bg)}
+.uni[data-cat="hi2"] .pill{background:var(--ok)}
+.uni[data-cat="hi2"] .uni-gap{color:var(--ok)}
+.uni[data-cat="mid2"]{border-color:var(--note-line);background:var(--note-bg)}
+.uni[data-cat="mid2"] .pill{background:var(--note-ink);color:var(--note-bg)}
+.uni[data-cat="mid2"] .uni-gap{color:var(--note-ink)}
+.uni[data-cat="lo2"]{border-color:var(--no-line);background:var(--no-bg)}
+.uni[data-cat="lo2"] .pill{background:var(--no)}
+.uni[data-cat="lo2"] .uni-gap{color:var(--no)}
+.opt-cut{text-align:right}
+.opt-cut small{display:block;font-size:11px;line-height:1.3}
+.cuts-table .c-cut2{width:120px;white-space:nowrap;color:var(--muted)}
+.cuts-table .c-cut2 b{font-weight:500;color:var(--ink)}
+.cuts-table th .th-sub{display:block;font-size:11px;font-weight:400;text-transform:none;letter-spacing:0}
+.cut-lab{display:none}
+@media (max-width:760px){
+  .cuts-table .c-cut2{grid-column:2;grid-row:3;text-align:right;width:auto;font-size:13px}
+  .cut-lab{display:inline;font-family:var(--f-body);font-size:11px;color:var(--muted)}
+}

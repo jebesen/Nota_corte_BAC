@@ -1,11 +1,12 @@
 /* Service worker: la web funciona sin conexión una vez visitada.
    Al publicar cambios, sube VERSION para que los navegadores descarguen los archivos nuevos. */
-var VERSION = 'simuladores-v6';
+var VERSION = 'simuladores-v9';
 var FILES = [
   './', 'index.html', 'bac.html', 'pau.html', 'cortes.html', 'js/cortes.js', 'manifest.webmanifest',
   'css/styles.css',
   'js/common.js', 'js/unisearch.js', 'js/weights.js',
   'js/data-bac.js', 'js/i18n-bac.js', 'js/calc-bac.js', 'js/app-bac.js',
+  'js/data-ultima.js',
   'js/data-pau.js', 'js/i18n-pau.js', 'js/calc-pau.js', 'js/app-pau.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 ];

@@ -18,7 +18,8 @@ var I18N = (function(){
     'cierre 2026-27': 'clôture 2026-27',
     'cierre 2025-26': 'clôture 2025-26',
     'lista del 31 jul 2026': 'liste du 31 juil. 2026',
-    'Educaweb, curso 2026-27': 'Educaweb, année 2026-27'
+    'Educaweb, curso 2026-27': 'Educaweb, année 2026-27',
+    'última adjudicación 2026': 'dernière affectation 2026'
   };
   var first = 'Première liste d’affectation de juillet 2026.';
   var madrid = 'Première liste de juillet 2026 du district unique de Madrid. Cette liste n’indique pas la faculté.';
@@ -37,7 +38,21 @@ var I18N = (function(){
 
   var clTextFr = {
     'Notas de corte del curso 2026-27 recogidas por Educaweb; no indica a qué adjudicación corresponden. Las de 5,000 se muestran como «sin nota de corte».':
-      'Seuils de l’année 2026-27 relevés par Educaweb, sans préciser à quelle liste d’affectation ils correspondent. Un 5,000 apparaît comme « pas de seuil ».'
+      'Seuils de l’année 2026-27 relevés par Educaweb, sans préciser à quelle liste d’affectation ils correspondent. Un 5,000 apparaît comme « pas de seuil ».',
+    'Nota principal: primera lista de admisión de julio de 2026 (notas provisionales publicadas por la Universidad de Cantabria). Última adjudicación: la recogida por Educaweb, de una lista posterior, solo cuando es más baja.':
+      'Seuil principal : première liste d’admission de juillet 2026 (seuils provisoires publiés par l’Université de Cantabrie). Dernière liste : le seuil relevé par Educaweb, d’une liste ultérieure, seulement s’il est plus bas.',
+    'Nota principal: convocatoria de junio de 2026, primera lista. Última adjudicación: la misma convocatoria tras la última bajada de listas. Datos de la Universidad de La Rioja; «SNC» se muestra como «sin nota de corte».':
+      'Seuil principal : session de juin 2026, première liste. Dernière liste : la même session après la dernière mise à jour des listes. Données de l’Université de La Rioja ; « SNC » apparaît comme « pas de seuil ».',
+    'Nota principal: primera adjudicación de julio de 2026, publicada por la Universidad de Málaga. Última adjudicación: la de la fase ordinaria (octubre de 2026), según Educaweb.':
+      'Seuil principal : première liste d’affectation de juillet 2026, publiée par l’Université de Malaga. Dernière liste : celle de la phase ordinaire (octobre 2026), d’après Educaweb.',
+    'Nota principal: primera adjudicación de julio de 2026, publicada por la Universidad Pablo de Olavide. Última adjudicación: la de la fase ordinaria (octubre de 2026), según Educaweb.':
+      'Seuil principal : première liste d’affectation de juillet 2026, publiée par l’Université Pablo de Olavide. Dernière liste : celle de la phase ordinaire (octobre 2026), d’après Educaweb.',
+    'Nota principal: primer listado de admitidos de julio de 2026, publicado por la Universidad de Valladolid. Segunda nota: la recogida por Educaweb, de una lista posterior, solo cuando es más baja.':
+      'Seuil principal : première liste d’admis de juillet 2026, publiée par l’Université de Valladolid. Second seuil : celui relevé par Educaweb, d’une liste ultérieure, seulement s’il est plus bas.',
+    'Nota principal: última adjudicación de la fase ordinaria (octubre de 2026), según Educaweb; la primera no se puede descargar del Distrito Único Andaluz. En Medicina y en algunos grados con mucha demanda se muestra la de la primera adjudicación de julio de 2026 (según la prensa), con la última como segunda nota.':
+      'Seuil principal : dernière liste de la phase ordinaire (octobre 2026), d’après Educaweb ; la première ne peut pas être téléchargée depuis le district unique andalou. En médecine et dans quelques formations très demandées, on affiche celui de la première liste de juillet 2026 (d’après la presse), avec la dernière comme second seuil.',
+    'Notas de corte del curso 2026-27 recogidas por Educaweb; casi todas coinciden con el primer listado de julio de 2026. En Medicina y algunos grados más se muestra la del primer listado (según la prensa) y, si la de Educaweb es más baja, esta como segunda nota.':
+      'Seuils de l’année 2026-27 relevés par Educaweb ; presque tous coïncident avec la première liste de juillet 2026. En médecine et dans quelques autres formations, on affiche celui de la première liste (d’après la presse) et, si celui d’Educaweb est plus bas, celui-ci comme second seuil.'
   };
 
   /* Términos franceses → raíz española, para buscar carreras escribiendo en francés */
@@ -100,7 +115,7 @@ I18N.add('es', {
   "score.label.range": "Nota de admisión, según la universidad",
   "score.label.acc": "Nota de acceso",
   "score.restore": "Restaurar notas reales",
-  "results.foot": "Las notas de corte cambian cada año y suelen bajar en las listas que siguen a la primera.",
+  "results.foot": "Donde se publica, cada carrera muestra dos notas de corte de 2026: la de la primera adjudicación (o la que indique cada universidad) y la de la última. Verde: superas la primera; amarillo: quedas entre la última y la primera; rojo: no llegas a la última. Si solo hay una nota, el color depende del margen sobre ella. Las notas de corte cambian cada año.",
   "pending.title": "Notas por llegar",
   "pending.reset": "Volver a la estimación inicial",
   "pending.done": "Todas las notas están introducidas: la nota de admisión ya es definitiva.",
@@ -234,7 +249,7 @@ I18N.add('fr', {
   "score.label.range": "Note d’admission, selon l’université",
   "score.label.acc": "Note d’accès",
   "score.restore": "Rétablir les notes réelles",
-  "results.foot": "Les seuils d’admission changent chaque année et baissent souvent dans les listes qui suivent la première.",
+  "results.foot": "Là où ils sont publiés, chaque formation affiche deux seuils de 2026 : celui de la première liste d’affectation (ou celui qu’indique chaque université) et celui de la dernière. Vert : au-dessus de la première ; jaune : entre la dernière et la première ; rouge : en dessous de la dernière. S’il n’y a qu’un seuil, la couleur dépend de la marge par rapport à lui. Les seuils changent chaque année.",
   "pending.title": "Notes à venir",
   "pending.reset": "Revenir à l’estimation initiale",
   "pending.done": "Toutes les notes sont saisies : la note d’admission est définitive.",
@@ -631,7 +646,7 @@ var Wizard = (function(){
 
 /* Textos de las funciones comunes añadidas: datos, compartir, imprimir, asistente, orden de carreras */
 I18N.add('es', {
-  'data.cuts': 'Notas de corte de {y}',
+  'data.cuts': 'Notas de corte de {y} (primera y última adjudicación)',
   'data.weights': 'Ponderaciones precargadas: {w}',
   'data.reviewed': 'Datos revisados en {d}',
   'data.stale': 'Estos datos son de {y}: puede que ya haya notas de corte y ponderaciones más recientes. Compruébalas en la web de cada universidad.',
@@ -668,7 +683,7 @@ I18N.add('es', {
   'wiz.bad': 'Hay valores no válidos, marcados en rojo: corrígelos para seguir.'
 });
 I18N.add('fr', {
-  'data.cuts': 'Seuils d’admission de {y}',
+  'data.cuts': 'Seuils de {y} (première et dernière liste)',
   'data.weights': 'Pondérations préremplies : {w}',
   'data.reviewed': 'Données vérifiées en {d}',
   'data.stale': 'Ces données datent de {y} : des seuils et des pondérations plus récents sont peut-être publiés. Vérifiez-les sur le site de chaque université.',
@@ -707,7 +722,7 @@ I18N.add('fr', {
 
 I18N.add('es', {
   'help.open': 'Ayuda', 'help.close': 'Cerrar', 'help.title': 'Ayuda: ¿cómo funcionan las calculadoras?',
-  'help.intro': 'Esta web te ayuda a saber si tu nota te llega para entrar en la carrera que quieres. La nota de admisión se calcula sobre 14 puntos y se compara con la nota de corte: la del último alumno que entró el año pasado. Aquí tienes qué hace cada página y cómo usarla.',
+  'help.intro': 'Esta web te ayuda a saber si tu nota te llega para entrar en la carrera que quieres. La nota de admisión se calcula sobre 14 puntos y se compara con la nota de corte (la nota del último alumno que entró) de la primera adjudicación de 2026 y, donde se publica, con la de la última. Verde si superas la de la primera, amarillo si quedas entre la última y la primera, y rojo si no llegas a la última. Aquí tienes qué hace cada página y cómo usarla.',
   'help.here': '(estás aquí)', 'help.what': '¿Para qué sirve?', 'help.how': 'Cómo se usa, paso a paso', 'help.go': 'Abrir esta página',
   'help.pau.t': 'Calculadora Bachillerato + PAU',
   'help.pau.what': 'Es para quien estudia el Bachillerato español y hace la PAU (Prueba de Acceso a la Universidad). Junta tu media de Bachillerato, la nota de la fase de acceso y las asignaturas de la fase de admisión que más cuentan para tu carrera, y calcula tu nota de admisión sobre 14. Después la compara con la nota de corte de hasta tres grados y te dice si entras.',
@@ -717,12 +732,12 @@ I18N.add('es', {
   'help.bac.steps': 'Pulsa «Configurar datos» y sigue la guía paso a paso.|Introduce la media de tu Bac y las notas de las asignaturas de especialidad que ya conoces.|Las que aún no tienes se estiman: podrás cambiarlas más tarde.|Elige hasta tres carreras y universidades buscándolas por nombre.|Mira si llegas a cada nota de corte y mueve los deslizadores para ver cuánto necesitas sacar en cada asignatura.|Tus datos se guardan solo en tu navegador. Usa «Compartir» para enviarlos a otro dispositivo.',
   'help.cortes.t': 'Notas de corte',
   'help.cortes.what': 'Es un listado de las notas de corte de los grados de las universidades públicas españolas, de mayor a menor. No calcula tu nota: sirve para ver qué carreras son más o menos exigentes y descubrir opciones. La lista puede no estar completa.',
-  'help.cortes.steps': 'Escribe una carrera en «Estudios» (por ejemplo «enfermería») para ver solo esos grados.|Si quieres, elige una comunidad autónoma o una universidad concreta.|Cada fila muestra la nota de corte sobre 14, el grado, el centro y la comunidad.|«Sin corte» significa que entraron todos los que lo pidieron.|Pulsa «Quitar filtros» para volver al listado completo.',
-  'help.tip': 'Consejo: las notas de corte cambian cada año y suelen bajar en las listas siguientes. Úsalas como orientación y confirma siempre los datos oficiales de cada universidad.'
+  'help.cortes.steps': 'Escribe una carrera en «Estudios» (por ejemplo «enfermería») para ver solo esos grados.|Si quieres, elige una comunidad autónoma o una universidad concreta.|Cada fila muestra, sobre 14, la nota de corte de la primera adjudicación de 2026 y, si se publica, la de la última, con el grado, el centro y la comunidad.|«Sin corte» significa que entraron todos los que lo pidieron.|Pulsa «Quitar filtros» para volver al listado completo.',
+  'help.tip': 'Consejo: las notas de corte cambian cada año y suelen bajar de la primera adjudicación a la última. Úsalas como orientación y confirma siempre los datos oficiales de cada universidad.'
 });
 I18N.add('fr', {
   'help.open': 'Aide', 'help.close': 'Fermer', 'help.title': 'Aide : comment fonctionnent les simulateurs ?',
-  'help.intro': 'Ce site vous aide à savoir si votre note suffit pour entrer dans la formation que vous voulez. La note d’admission se calcule sur 14 points et se compare au seuil d’admission : la note du dernier élève admis l’an dernier. Voici ce que fait chaque page et comment l’utiliser.',
+  'help.intro': 'Ce site vous aide à savoir si votre note suffit pour entrer dans la formation que vous voulez. La note d’admission se calcule sur 14 points et se compare au seuil d’admission (la note du dernier élève admis) de la première liste d’affectation de 2026 et, là où il est publié, à celui de la dernière. Vert au-dessus du premier, jaune entre le dernier et le premier, rouge en dessous du dernier. Voici ce que fait chaque page et comment l’utiliser.',
   'help.here': '(vous êtes ici)', 'help.what': 'À quoi ça sert ?', 'help.how': 'Mode d’emploi, étape par étape', 'help.go': 'Ouvrir cette page',
   'help.pau.t': 'Simulateur Bachillerato + PAU',
   'help.pau.what': 'Pour les élèves du Bachillerato espagnol qui passent la PAU (épreuve d’accès à l’université). Il réunit votre moyenne de Bachillerato, la note de la phase d’accès et les matières de la phase d’admission qui comptent le plus pour votre formation, et calcule votre note d’admission sur 14. Il la compare ensuite au seuil de trois formations au maximum et vous dit si vous êtes admis.',
@@ -732,8 +747,30 @@ I18N.add('fr', {
   'help.bac.steps': 'Cliquez sur « Configurer » et suivez le guide pas à pas.|Saisissez votre moyenne du Bac et les notes de spécialité que vous connaissez déjà.|Celles que vous n’avez pas encore sont estimées : vous pourrez les modifier plus tard.|Choisissez jusqu’à trois formations et universités en les cherchant par leur nom.|Regardez si vous atteignez chaque seuil et déplacez les curseurs pour voir la note nécessaire dans chaque matière.|Vos données sont enregistrées uniquement dans votre navigateur. Utilisez « Partager » pour les envoyer vers un autre appareil.',
   'help.cortes.t': 'Seuils d’admission',
   'help.cortes.what': 'Une liste des seuils d’admission des formations des universités publiques espagnoles, du plus élevé au plus bas. Elle ne calcule pas votre note : elle sert à voir quelles formations sont les plus ou les moins sélectives et à découvrir des options. La liste peut être incomplète.',
-  'help.cortes.steps': 'Saisissez une formation dans « Formation » (par exemple « infirmier ») pour n’afficher que celles-ci.|Si vous le souhaitez, choisissez une communauté autonome ou une université.|Chaque ligne indique le seuil sur 14, la formation, l’établissement et la communauté.|« Pas de seuil » signifie que tous les candidats ont été admis.|Cliquez sur « Effacer les filtres » pour revenir à la liste complète.',
-  'help.tip': 'Conseil : les seuils changent chaque année et baissent souvent dans les listes suivantes. Utilisez-les comme repère et vérifiez toujours les données officielles de chaque université.'
+  'help.cortes.steps': 'Saisissez une formation dans « Formation » (par exemple « infirmier ») pour n’afficher que celles-ci.|Si vous le souhaitez, choisissez une communauté autonome ou une université.|Chaque ligne indique, sur 14, le seuil de la première liste d’affectation de 2026 et, s’il est publié, celui de la dernière, avec la formation, l’établissement et la communauté.|« Pas de seuil » signifie que tous les candidats ont été admis.|Cliquez sur « Effacer les filtres » pour revenir à la liste complète.',
+  'help.tip': 'Conseil : les seuils changent chaque année et baissent souvent entre la première et la dernière liste d’affectation. Utilisez-les comme repère et vérifiez toujours les données officielles de chaque université.'
+});
+
+/* Segunda nota de corte: última adjudicación de 2026 (js/data-ultima.js) */
+I18N.add('es', {
+  'uni.cat.hi2': 'Supera la 1.ª adjudicación',
+  'uni.cat.mid2': 'Entre la última y la 1.ª',
+  'uni.cat.lo2': 'No llega a la última',
+  'uni.cut2': 'Última adjudicación {y}: {x} ({g})',
+  'u.cut2.from': 'Última adjudicación de {y}: {x}. Con las dos notas, el resultado sale en verde si superas la de la primera adjudicación, en amarillo si quedas entre la última y la primera, y en rojo si no llegas a la última.',
+  'u.cut2.none': 'No tengo la nota de la última adjudicación de {y} de este centro (no todas las universidades la publican): el color dependerá solo de la nota de corte de arriba.',
+  'cut2.label': 'Última adjudicación {y}',
+  'cut2.short': 'Últ.:'
+});
+I18N.add('fr', {
+  'uni.cat.hi2': 'Au-dessus de la 1re liste',
+  'uni.cat.mid2': 'Entre la dernière et la 1re',
+  'uni.cat.lo2': 'En dessous de la dernière',
+  'uni.cut2': 'Dernière liste {y} : {x} ({g})',
+  'u.cut2.from': 'Dernière liste d’affectation de {y} : {x}. Avec les deux seuils, le résultat s’affiche en vert au-dessus du seuil de la première liste, en jaune entre la dernière et la première, et en rouge en dessous de la dernière.',
+  'u.cut2.none': 'Je n’ai pas le seuil de la dernière liste de {y} pour cet établissement (toutes les universités ne le publient pas) : la couleur dépendra seulement du seuil ci-dessus.',
+  'cut2.label': 'Dernière liste d’affectation {y}',
+  'cut2.short': 'Dern. :'
 });
 
 I18N.add('es', {'nav.cortes': 'Notas de corte', 'home.cuts': 'Consultar las notas de corte', 'home.cuts.go': 'Ver notas de corte →', 'home.cuts.d': 'Todos los grados de las universidades públicas españolas, de mayor a menor nota de corte, con filtros. No necesitas calcular nada.'});

@@ -268,7 +268,7 @@
       var w = {};
       subjects.forEach(function(s){ w[s.id] = uniWeight(u, s); });
       var rr = u.mode === 'list' ? ROW_BY[u.row] : null;
-      unis.push({idx:i, name:u.name || t('uni.fallback', {n:i + 1}), degree:u.degree, detail: rr ? US.detailOf(rr) : '', cut:u.cut, cutRef: rr ? u.cutRef : null, cutLbl:cutLabelOf(u), w:w});
+      unis.push({idx:i, name:u.name || t('uni.fallback', {n:i + 1}), degree:u.degree, detail: rr ? US.detailOf(rr) : '', cut:u.cut, cutRef: rr ? u.cutRef : null, cut2: rr ? rr.cut2 : null, cutLbl:cutLabelOf(u), w:w});
     });
     return {items:items, byId:byId, subjects:subjects, unis:unis};
   }
@@ -412,9 +412,9 @@
       card.innerHTML =
         '<div class="uni-top"><div class="uni-id"><h3 class="uni-name">' + esc(u.name) + '</h3><p class="uni-deg">' + esc(u.degree || t('uni.nodeg')) + (u.detail ? ' · ' + esc(u.detail) : '') + '</p></div><span class="pill"></span></div>' +
         '<div class="uni-score"><b class="uni-num"></b><span class="unit">/ 14</span><span class="uni-gap"></span></div>' +
-        '<p class="uni-line uni-cut"></p><p class="uni-line strong uni-need"></p><p class="uni-line uni-parts"></p>';
+        '<p class="uni-line uni-cut"></p><p class="uni-line uni-cut2" hidden></p><p class="uni-line strong uni-need"></p><p class="uni-line uni-parts"></p>';
       box.appendChild(card);
-      uniRefs.push({card:card, pill:card.querySelector('.pill'), num:card.querySelector('.uni-num'), gap:card.querySelector('.uni-gap'), cut:card.querySelector('.uni-cut'), need:card.querySelector('.uni-need'), parts:card.querySelector('.uni-parts')});
+      uniRefs.push({card:card, pill:card.querySelector('.pill'), num:card.querySelector('.uni-num'), gap:card.querySelector('.uni-gap'), cut:card.querySelector('.uni-cut'), cut2:card.querySelector('.uni-cut2'), need:card.querySelector('.uni-need'), parts:card.querySelector('.uni-parts')});
     });
   }
 
@@ -523,8 +523,10 @@
       var u = M.unis[k], R = uniRefs[k];
       if (!R) return;
       var gap = ur.score - u.cut;
-      var cat = !c.pass ? 'lej' : gap >= 0.5 ? 'hol' : gap >= -1e-9 ? 'jus' : gap >= -0.5 ? 'cer' : 'lej';
-      R.card.setAttribute('data-ok', ur.ok ? '1' : '0');
+      /* Con las dos notas (1.ª adjudicación y última del curso anterior): verde, amarillo o rojo; con una sola, por margen */
+      var bd = US.band(c.pass ? ur.score : 0, u.cut, u.cut2);
+      var cat = bd || (!c.pass ? 'lej' : gap >= 0.5 ? 'hol' : gap >= -1e-9 ? 'jus' : gap >= -0.5 ? 'cer' : 'lej');
+      R.card.setAttribute('data-ok', (bd ? bd === 'hi2' : ur.ok) ? '1' : '0');
       R.card.setAttribute('data-cat', cat);
       R.pill.textContent = t('uni.cat.' + cat);
       R.num.textContent = fmt(ur.score, 3);
@@ -535,6 +537,8 @@
         cutTxt += Math.abs(u.cut - u.cutRef) < 1e-9 ? ' · ' + lbl + (u.cut <= 5 ? t('uni.cut.none') : '') : t('uni.cut.manual', {lbl:lbl, x:fmt(u.cutRef, 3)});
       }
       R.cut.textContent = cutTxt;
+      R.cut2.hidden = !isNum(u.cut2);
+      if (isNum(u.cut2)) R.cut2.textContent = t('uni.cut2', {y:US.prevYear(), x:US.cut2Text(u.cut2), g:signed(ur.score - u.cut2)});
       var nd = C.needed(M, vals, ids, k, useBach ? 1 : 0.1), txt;
       if (nd.kind === 'fixed') txt = t('need.fixed');
       else if (nd.kind === 'never') txt = t('need.never', {w:where});
@@ -684,6 +688,7 @@
         h += '<div class="fgrid">' + field(t('u.cut'), numIn(p + 'cut', 'uni:' + i + ':cut', u.cut, isNum(u.cutRef) ? showNum(u.cutRef) : '')) + '</div>';
         if (!isNum(rr.cut)) h += '<p class="fnote warn-note">' + esc(t('u.cut.missing')) + '</p>';
         else h += '<p class="fnote">' + esc(t('u.cut.from', {lbl:cutLabelOf(u)})) + (isNum(u.cutRef) ? esc(': ' + (u.cutRef <= 5 ? t('u.cut.none5') : fmt(u.cutRef, 3))) : '') + esc(t('u.cut.update')) + '</p>';
+        h += '<p class="fnote">' + esc(isNum(rr.cut2) ? t('u.cut2.from', {y:US.prevYear(), x:US.cut2Text(rr.cut2)}) : t('u.cut2.none', {y:US.prevYear()})) + '</p>';
       }
     } else {
       h += '<div class="fgrid">' +

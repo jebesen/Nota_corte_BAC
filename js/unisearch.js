@@ -8,11 +8,66 @@ var UniSearch = function(rawDB){
   function normKey(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
 
   var DB = (rawDB && Array.isArray(rawDB.unis) && Array.isArray(rawDB.rows)) ? rawDB : {unis:[], rows:[]};
+  /* Nota de corte de la última adjudicación del curso (js/data-ultima.js), en el mismo orden que las filas.
+     Solo se usa si el archivo corresponde a este listado y no está dañado. */
+  function unpack(c){
+    if (Array.isArray(c)) return c;
+    if (typeof c !== 'string') return null;
+    var out = [];
+    c.split(',').forEach(function(t){
+      if (t.charAt(0) === '~'){ for (var z = +t.slice(1); z > 0; z--) out.push(0); }
+      else out.push(+t);
+    });
+    return out;
+  }
+  var PREV = (function(){
+    var P = window.UNIDB2, n = DB.rows.length;
+    if (!P || !n) return null;
+    var h = 0;
+    DB.rows.forEach(function(r){ if (isNum(r[5])) h += r[5]; });
+    h = Math.round(h * 1000);
+    /* Lista desempaquetada solo si tiene n valores y su suma es la esperada */
+    function ok(c, k){
+      c = unpack(c);
+      if (!c || c.length !== n) return null;
+      var s = 0;
+      c.forEach(function(x){ s += x; });
+      return s === k ? c : null;
+    }
+    var hit = null;
+    ['pau', 'bac'].forEach(function(k){
+      var e = P[k];
+      if (!e || hit || e.n !== n || Math.abs(e.h - h) > 1) return;
+      var c = ok(e.c, e.k), f = e.f ? ok(e.f, e.fk) : null, l = f && e.l ? ok(e.l, e.lk) : null;
+      if (c || f) hit = {c:c, f:f, l:l, u:e.u || {}, rk:e.rk || ''};
+    });
+    if (!hit) return null;
+    /* Textos propios de algunas universidades (de dónde sale cada nota) */
+    DB.unis.forEach(function(u){
+      var o = u && hit.u[u.code];
+      if (o){ if (o.ck) u.ck = o.ck; if (o.cl) u.cl = o.cl; }
+    });
+    hit.y = P.y || ''; hit.src = P.src || '';
+    return hit;
+  })();
+  /* Notas de una fila: la principal y la de la última adjudicación */
+  function cutsOf(r, ix){
+    var cut = isNum(r[5]) ? r[5] : null, c2 = PREV && PREV.c && PREV.c[ix] > 0 ? PREV.c[ix] / 1000 : null, ck = '';
+    var f = PREV && PREV.f ? PREV.f[ix] : 0;
+    if (f > 0){
+      /* La nota del listado era de una lista posterior: pasa a ser la última y la principal es la de la 1.ª adjudicación */
+      var l = PREV.l ? PREV.l[ix] : 0;
+      c2 = l === 1 ? null : l > 1 ? l / 1000 : (cut !== null && cut <= f / 1000 + 1e-9 ? cut : null);
+      cut = f / 1000; ck = PREV.rk;
+    }
+    return {cut:cut, cut2:c2, ck:ck};
+  }
   var ROWS = [], ROW_BY = {}, DEG = {};
-  DB.rows.forEach(function(r){
+  DB.rows.forEach(function(r, ix){
     var u = DB.unis[r[0]];
     if (!u || !r[1]) return;
-    var row = {u:u, degree:r[1], center:r[2] || '', campus:r[3] || '', group:r[4] || '', cut: isNum(r[5]) ? r[5] : null};
+    var cc = cutsOf(r, ix);
+    var row = {u:u, degree:r[1], center:r[2] || '', campus:r[3] || '', group:r[4] || '', cut:cc.cut, cut2:cc.cut2, ck:cc.ck};
     row.key = [u.code, row.degree, row.center, row.campus, row.group].join('|');
     if (ROW_BY[row.key]) return;
     row.nd = normKey(row.degree);
@@ -36,8 +91,19 @@ var UniSearch = function(rawDB){
     return p;
   }
   function cutText(c){ return !isNum(c) ? t('cut.unknown') : c <= 5 ? t('cut.none') : fmt(c, 3); }
+  /* Texto corto de la nota del curso anterior (para listas) */
+  function cut2Text(c){ return !isNum(c) ? '' : c <= 5 ? t('cut.none') : fmt(c, 3); }
+  /* Color según las dos notas: verde por encima de las dos, amarillo entre ellas, rojo por debajo de las dos.
+     Devuelve null si falta alguna de las dos. */
+  function band(score, a, b){
+    if (!isNum(score) || !isNum(a) || !isNum(b)) return null;
+    var lo = Math.min(a, b), hi = Math.max(a, b);
+    return score >= hi - 1e-9 ? 'hi2' : score >= lo - 1e-9 ? 'mid2' : 'lo2';
+  }
   function detailOf(r){ var p = placeParts(r); if (r.group) p.push(t('detail.group', {g:r.group})); return p.join(' · '); }
-  function cutLabel(r){ return r ? I18N.ck(r.u.ck || '1.ª adjudicación 2026') : ''; }
+  function cutLabel(r){ return r ? I18N.ck(r.ck || r.u.ck || '1.ª adjudicación 2026') : ''; }
+  /* Año de la segunda nota («2026») */
+  function prevYear(){ return (PREV && PREV.y) || '2026'; }
   function findRow(code, degree){
     var d = DEG[normKey(degree)];
     return (d && d.rows.filter(function(x){ return x.u.code === code; })[0]) || null;
@@ -93,7 +159,7 @@ var UniSearch = function(rawDB){
     var place = [r.u.name].concat(placeParts(r)).join(' · ');
     return '<button type="button" class="opt" role="option" id="f-uni-' + i + '-o' + n + '" data-act="pick-row" data-i="' + i + '" data-key="' + esc(r.key) + '" aria-selected="false">' +
       '<span class="opt-main"><b>' + esc(r.degree) + '</b>' + (r.group ? ' <span class="opt-grp">' + esc(r.group) + '</span>' : '') + '<span class="opt-place">' + esc(place) + '</span></span>' +
-      '<span class="opt-cut num">' + esc(cutText(r.cut)) + '</span></button>';
+      '<span class="opt-cut num">' + esc(cutText(r.cut)) + (isNum(r.cut2) ? '<small title="' + esc(t('cut2.label', {y:prevYear()})) + '">' + esc(t('cut2.short') + ' ' + cut2Text(r.cut2)) + '</small>' : '') + '</span></button>';
   }
 
   /* Comportamiento: se engancha al cuerpo del panel de configuración */
@@ -243,6 +309,7 @@ var UniSearch = function(rawDB){
   return {
     prefill:prefill, prefillWeight:prefillWeight, subjKey:subjKey, weightsNote:weightsNote,
     DB:DB, ROWS:ROWS, ROW_BY:ROW_BY, DEG:DEG, HAS_DB: ROWS.length > 0, normKey:normKey,
+    PREV:PREV, prevYear:prevYear, cut2Text:cut2Text, band:band,
     placeParts:placeParts, cutText:cutText, detailOf:detailOf, cutLabel:cutLabel, findRow:findRow, search:search,
     comboHtml:comboHtml, pickedHtml:pickedHtml, attach:attach, run:run, runAll:runAll, refs:refs, scrollInBody:scrollInBody
   };
